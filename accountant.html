@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - Manish Gupta</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* NEW THEME COLORS based on the professional photo (Grey Suit & Green/Nature) */
+        :root {
+            --primary-color: #36454F; /* Charcoal Grey (Deep text color) */
+            --accent-color: #008080; /* Professional Teal/Dark Cyan (Accent color, derived from green background) */
+            --text-dark: #333;
+            --text-light: #666;
+            --bg-color: #F8F8F8; /* Light Off-White/Grey */
+            --white: #ffffff;
+            --light-grey: #e8e8e8; /* For separating lines */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* Layout Container */
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: var(--white);
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            min-height: 1000px;
+        }
+
+        /* Left Sidebar */
+        .sidebar {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .initials-circle {
+            width: 80px;
+            height: 80px;
+            background: var(--white);
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 0 auto 15px auto;
+        }
+
+        .sidebar h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .sidebar h2 {
+            font-size: 14px;
+            font-weight: 400;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            font-size: 13px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .contact-item i {
+            margin-top: 4px;
+            color: var(--accent-color);
+        }
+
+        .sidebar-section h3 {
+            font-size: 16px;
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .skill-tag {
+            background: rgba(255,255,255,0.1);
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 5px;
+            margin-right: 5px;
+        }
+
+        /* Right Content Area */
+        .main-content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            text-transform: uppercase;
+            color: var(--primary-color);
+            /* Updated border color to accent color */
+            border-bottom: 2px solid var(--accent-color); 
+            padding-bottom: 5px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .summary p {
+            color: var(--text-light);
+            text-align: justify;
+        }
+
+        /* Experience & Education Items */
+        .timeline-item {
+            margin-bottom: 20px;
+            position: relative;
+            padding-left: 20px;
+            /* Updated border color to light grey */
+            border-left: 2px solid var(--light-grey); 
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 0;
+            width: 10px;
+            height: 10px;
+            /* Updated dot color to accent color */
+            background: var(--accent-color); 
+            border-radius: 50%;
+        }
+
+        .role-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .company-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+        }
+
+        .date-location {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 8px;
+            font-style: italic;
+        }
+
+        .description ul {
+            list-style-type: disc;
+            margin-left: 20px;
+            color: var(--text-light);
+            font-size: 13px;
+        }
+        
+        .description li {
+            margin-bottom: 5px;
+        }
+
+        /* Tables for Technical details */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .tech-box {
+            background: #f4f4f4; /* Light grey background */
+            padding: 10px;
+            border-radius: 5px;
+            /* Updated border color to accent color */
+            border-left: 3px solid var(--accent-color); 
+        }
+
+        .tech-box strong {
+            display: block;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        /* Action Buttons */
+        .actions {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            font-weight: bold;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            background: var(--accent-color); /* Hover accent color is teal */
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                margin: 0;
+                width: 100%;
+                box-shadow: none;
+            }
+            .sidebar {
+                padding: 20px;
+            }
+            .main-content {
+                padding: 20px;
+            }
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+            .actions {
+                bottom: 10px;
+                right: 10px;
+            }
+        }
+
+        /* Print Styles - Crucial for PDF export */
+        @media print {
+            body {
+                background: white;
+                -webkit-print-color-adjust: exact;
+            }
+            .container {
+                margin: 0;
+                box-shadow: none;
+                width: 100%;
+                min-height: auto;
+                grid-template-columns: 280px 1fr; /* Maintain sidebar look on print */
+            }
+            .actions {
+                display: none;
+            }
+            a {
+                text-decoration: none;
+                color: inherit;
+            }
+            /* Force background colors to print */
+            .sidebar {
+                background-color: var(--primary-color) !important;
+                color: white !important;
+            }
+            .section-title {
+                border-bottom: 2px solid var(--accent-color) !important;
+            }
+            .skill-tag {
+                border: 1px solid white;
+            }
+            .tech-box {
+                background: #f4f4f4 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+        <div class="profile-header">
+            <div class="initials-circle">MG</div>
+            <h1>Manish Gupta</h1>
+            <h2>Junior Accountant & Computer Specialist</h2>
+        </div>
+
+        <div class="contact-info">
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <span>+91 95194 43625</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span>mkg558417@gmail.com</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>East Railway Crossing, Sagarpali, Ballia (U.P.)</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>Technical Skills</h3>
+            <div class="skill-list">
+                <span class="skill-tag">Tally Prime</span>
+                <span class="skill-tag">Tally ERP 9</span>
+                <span class="skill-tag">MS Excel (Advanced)</span>
+                <span class="skill-tag">GST Compliance</span>
+                <span class="skill-tag">TDS/TCS Filing</span>
+                <span class="skill-tag">HTML & C Basics</span>
+                <span class="skill-tag">LLM Prompt Engineering</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>Typing Speed</h3>
+            <ul class="skill-list">
+                <li><strong>English:</strong> 35 WPM</li>
+                <li><strong>Hindi:</strong> 24 WPM</li>
+            </ul>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>Languages</h3>
+            <ul class="skill-list">
+                <li>English (Proficient)</li>
+                <li>Hindi (Fluent)</li>
+                <li>Bhojpuri (Fluent)</li>
+            </ul>
+        </div>
+    </aside>
+
+    <!-- Right Main Content -->
+    <main class="main-content">
+        
+        <!-- Objective -->
+        <section class="section">
+            <h2 class="section-title">Career Objective</h2>
+            <div class="summary">
+                <p>
+                    Highly motivated and certified individual seeking an entry-level position as a Junior Accountant or Accounts Executive. Eager to leverage strong proficiency in Tally Prime, comprehensive knowledge of GST/TDS regulations, and foundational technical skills to contribute effectively to organizational accounting processes. Committed to accuracy and efficiency in financial data management.
+                </p>
+            </div>
+        </section>
+
+        <!-- Accounting Competencies -->
+        <section class="section">
+            <h2 class="section-title">Core Competencies</h2>
+            <div class="tech-grid">
+                <div class="tech-box">
+                    <strong>Accounting</strong>
+                    Voucher Entry, Ledger Posting, Bank Reconciliation, Trial Balance Prep, Stock Valuation.
+                </div>
+                <div class="tech-box">
+                    <strong>Taxation & Compliance</strong>
+                    GST Calculation & Filing Basics, TDS/TCS Computations, Inventory Management.
+                </div>
+                <div class="tech-box">
+                    <strong>IT & Software</strong>
+                    MS Office Suite (Word, PowerPoint), Advanced Excel Data Management, Digital Literacy.
+                </div>
+                <div class="tech-box">
+                    <strong>Emerging Tech</strong>
+                    LLM Prompt Engineering, Internet Proficiency, Computer Concepts (CCC).
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience -->
+        <section class="section">
+            <h2 class="section-title">Professional Experience</h2>
+            
+            <div class="timeline-item">
+                <div class="role-title">Telecaller (CRM Support)</div>
+                <div class="company-name">RRMV Regular Wear Pvt. Ltd. | Varanasi</div>
+                <div class="date-location">March 2025 – September 2025 (6 Months)</div>
+                <div class="description">
+                    <ul>
+                        <li>Managed inbound and outbound calls, resolving customer inquiries regarding products and services.</li>
+                        <li>Maintained accurate call logs and updated customer data in the CRM system with high precision.</li>
+                        <li>Achieved performance targets by effectively communicating product features and benefits.</li>
+                        <li>Developed strong professional communication and interpersonal skills in a fast-paced environment.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education -->
+        <section class="section">
+            <h2 class="section-title">Education & Certifications</h2>
+
+            <div class="timeline-item">
+                <div class="role-title">Advanced Diploma in Computer Applications (ADCA)</div>
+                <div class="company-name">Infosoft Computer Education, Ballia</div>
+                <div class="date-location">2025 | Score: 87%</div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="role-title">Course on Computer Concepts (CCC)</div>
+                <div class="company-name">Infosoft Computer Education, Ballia</div>
+                <div class="date-location">2024 | Score: 83%</div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="role-title">Intermediate (PCM Group)</div>
+                <div class="company-name">Shree Murli Manohar Town Intermediate College</div>
+                <div class="date-location">2025 | Score: 69%</div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="role-title">High School</div>
+                <div class="company-name">Rama Ruchi Ramayana Bharti College</div>
+                <div class="date-location">2023 | Score: 87.5%</div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>
+
